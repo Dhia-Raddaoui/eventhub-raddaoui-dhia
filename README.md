@@ -56,6 +56,9 @@ src/app/
 - Redirect from the empty URL to `/events` and a page for unknown URLs
 - About page loaded with `loadComponent()`
 - Layout for desktop and mobile
+- Page transitions with `withViewTransitions()`, CSS animations and a moving background
+
+The two fonts (Bricolage Grotesque and DM Sans) come from Google Fonts. Without internet, the page uses Arial.
 
 The favorites are kept while the application is open. They are reset when the page is reloaded.
 

@@ -1,6 +1,10 @@
 @if (event(); as event) {
   <article>
-    <img [src]="event.imageUrl" [alt]="event.title" />
+    <img
+      [src]="event.imageUrl"
+      [alt]="event.title"
+      [style.view-transition-name]="'event-' + event.id"
+    />
     <div class="content">
       <h1>{{ event.title }}</h1>
       <p>{{ event.description }}</p>
@@ -20,8 +24,10 @@
     </div>
   </article>
 } @else {
-  <h1>Event not found</h1>
-  <p>There is no event with the id "{{ id() }}".</p>
+  <div class="panel">
+    <h1>Event not found</h1>
+    <p>There is no event with the id "{{ id() }}".</p>
+  </div>
 }
 
 <a routerLink="/events">Back to events</a>

@@ -1,6 +1,6 @@
 <div class="top">
   <h1>Upcoming events</h1>
-  <p>Favorites: {{ favoriteCount() }}</p>
+  <p class="counter">Favorites: {{ favoriteCount() }}</p>
 </div>
 
 <div class="filters">
@@ -18,11 +18,12 @@
 <div class="grid">
   @for (event of filteredEvents(); track event.id) {
     <app-event-card
+      [style.animation-delay.ms]="$index * 70"
       [event]="event"
       [isFavorite]="favorites().includes(event.id)"
       (favoriteClick)="toggleFavorite($event)"
     />
   } @empty {
-    <p>No events available</p>
+    <p class="empty">No events available</p>
   }
 </div>

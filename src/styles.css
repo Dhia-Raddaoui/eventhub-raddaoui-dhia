@@ -1,17 +1,71 @@
+:root {
+  --navy: #14264a;
+  --blue: #2f6fe4;
+  --coral: #ff6b4a;
+  --text: #22304a;
+  --border: #d5deee;
+  --title-font: 'Bricolage Grotesque', Arial, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  font-family: 'DM Sans', Arial, sans-serif;
   line-height: 1.5;
-  color: #222;
-  background: #f4f6f8;
+  color: var(--text);
+  background: #eaf1fc;
+}
+
+/* Two blurred color shapes that move slowly behind the page */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+body::before {
+  top: -25vmax;
+  left: -15vmax;
+  background: radial-gradient(circle, #a9c8ff, transparent 70%);
+}
+
+body::after {
+  right: -20vmax;
+  bottom: -25vmax;
+  background: radial-gradient(circle, #ffc9b8, transparent 70%);
+  animation-duration: 30s;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(18vw, 14vh) scale(1.2);
+  }
+}
+
+h1,
+h2 {
+  font-family: var(--title-font);
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
 }
 
 a {
-  color: #1f5fa8;
+  color: var(--blue);
+  font-weight: 600;
 }
 
 .container {
@@ -20,21 +74,100 @@ a {
   padding: 16px;
 }
 
-button {
-  padding: 8px 14px;
-  font: inherit;
-  color: #1f3a5f;
+.panel {
+  max-width: 700px;
+  margin: 32px auto;
+  padding: 16px 32px 32px;
   background: white;
-  border: 1px solid #1f3a5f;
-  border-radius: 6px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgb(20 38 74 / 10%);
+}
+
+button {
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--navy);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
 }
 
 button:hover {
-  background: #e6edf5;
+  background: #dfe9fb;
+  transform: translateY(-2px);
 }
 
 button.active {
   color: white;
-  background: #1f3a5f;
+  background: var(--navy);
+}
+
+/* Page transitions: only <main> moves, the header and background stay in place */
+main {
+  view-transition-name: page;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(page) {
+  animation: page-out 0.2s ease-in both;
+}
+
+::view-transition-new(page) {
+  animation: page-in 0.35s 0.15s ease-out both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* The picture of a card grows into the picture of the details page */
+::view-transition-group(.event-image) {
+  animation-duration: 0.45s;
+}
+
+::view-transition-old(.event-image),
+::view-transition-new(.event-image) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+/* The pictures of the other cards disappear quickly */
+::view-transition-old(.event-image):only-child {
+  animation-duration: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
 }

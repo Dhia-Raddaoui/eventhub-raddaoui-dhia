@@ -1,7 +1,13 @@
 <article>
-  <img [src]="event().imageUrl" [alt]="event().title" />
-  <div class="content">
+  <div class="picture">
+    <img
+      [src]="event().imageUrl"
+      [alt]="event().title"
+      [style.view-transition-name]="'event-' + event().id"
+    />
     <span class="category">{{ event().category | uppercase }}</span>
+  </div>
+  <div class="content">
     <h2>{{ event().title }}</h2>
     <p>{{ event().date | date: 'mediumDate' }}</p>
     <p class="price">
@@ -13,11 +19,7 @@
     </p>
     <div class="actions">
       <a [routerLink]="['/events', event().id]">View details</a>
-      <button
-        type="button"
-        [class.active]="isFavorite()"
-        (click)="favoriteClick.emit(event().id)"
-      >
+      <button type="button" [class.active]="isFavorite()" (click)="favoriteClick.emit(event().id)">
         @if (isFavorite()) {
           ★ Remove from favorites
         } @else {
