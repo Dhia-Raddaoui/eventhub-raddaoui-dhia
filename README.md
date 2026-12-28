@@ -1,59 +1,69 @@
-# EventhubDhiaRaddaoui
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.29.
+EventHub is a small Angular application for a student association. Visitors can browse the events, filter them by category, open the details of an event and choose their favorites.
 
-## Development server
+The application runs only in the browser. The events are stored in a TypeScript file (`src/app/data/events.ts`), so there is no API or database.
 
-To start a local development server, run:
+## Versions
 
-```bash
-ng serve
-```
+- Angular 21.2
+- TypeScript 5.9
+- Node.js 22 or 24 (versions supported by Angular 21)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Install and run
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Then open http://localhost:4200 in the browser.
 
-```bash
-ng generate --help
+## Components
+
+- **Header**: shows the application title and the navigation menu. The link of the current page is highlighted.
+- **EventList**: shows the list of events and the category filter. It also updates the favorites and their counter.
+- **EventCard**: shows one event received from EventList. It tells EventList when the favorites button is clicked.
+- **EventDetails**: reads the id from the URL and shows all the information of the event, or a message if the id does not exist.
+- **NotFound**: shown when the URL does not match any route.
+- **About**: a short presentation page, loaded only when the user opens it.
+
+## Structure
+
+```
+src/app/
+├── app.ts / app.html      root component (Header + router-outlet)
+├── app.routes.ts          routes
+├── app.config.ts
+├── data/
+│   ├── events.ts          EventItem interface and list of events
+│   └── favorites.ts       Signal with the ids of the favorites
+├── header/
+├── event-list/
+├── event-card/
+├── event-details/
+├── about/
+└── not-found/
 ```
 
-## Building
+## Completed features
 
-To build the project run:
+- List of 6 events in 3 categories, including 3 free events
+- Category filter (the Meetup category has no event yet, so it shows "No events available")
+- Add and remove favorites, with a counter
+- Details page for each event, with a message for an invalid id
+- Navigation menu with the active page highlighted
+- Redirect from the empty URL to `/events` and a page for unknown URLs
+- About page loaded with `loadComponent()`
+- Layout for desktop and mobile
 
-```bash
-ng build
-```
+The favorites are kept while the application is open. They are reset when the page is reloaded.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Screenshots
 
-## Running unit tests
+Images to add in `docs/screenshots/`:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. _Event list (desktop)_: `![Event list](docs/screenshots/event-list.png)`
+2. _Category filter with a favorite_: `![Filter and favorites](docs/screenshots/filter-favorites.png)`
+3. _Event details_: `![Event details](docs/screenshots/event-details.png)`
+4. _Mobile view_: `![Mobile view](docs/screenshots/mobile.png)`
