@@ -1,0 +1,28 @@
+<article>
+  <img [src]="event().imageUrl" [alt]="event().title" />
+  <div class="content">
+    <span class="category">{{ event().category | uppercase }}</span>
+    <h2>{{ event().title }}</h2>
+    <p>{{ event().date | date: 'mediumDate' }}</p>
+    <p class="price">
+      @if (event().price === 0) {
+        Free
+      } @else {
+        {{ event().price | currency: 'EUR' }}
+      }
+    </p>
+    <div class="actions">
+      <button
+        type="button"
+        [class.active]="isFavorite()"
+        (click)="favoriteClick.emit(event().id)"
+      >
+        @if (isFavorite()) {
+          ★ Remove from favorites
+        } @else {
+          ☆ Add to favorites
+        }
+      </button>
+    </div>
+  </div>
+</article>

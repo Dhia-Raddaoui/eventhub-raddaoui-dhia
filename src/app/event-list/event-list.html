@@ -1,1 +1,28 @@
-<h1>Upcoming events</h1>
+<div class="top">
+  <h1>Upcoming events</h1>
+  <p>Favorites: {{ favoriteCount() }}</p>
+</div>
+
+<div class="filters">
+  @for (category of categories; track category) {
+    <button
+      type="button"
+      [class.active]="category === selectedCategory()"
+      (click)="selectCategory(category)"
+    >
+      {{ category }}
+    </button>
+  }
+</div>
+
+<div class="grid">
+  @for (event of filteredEvents(); track event.id) {
+    <app-event-card
+      [event]="event"
+      [isFavorite]="favorites().includes(event.id)"
+      (favoriteClick)="toggleFavorite($event)"
+    />
+  } @empty {
+    <p>No events available</p>
+  }
+</div>

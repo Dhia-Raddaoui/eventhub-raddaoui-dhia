@@ -19,3 +19,22 @@ a {
   margin: 0 auto;
   padding: 16px;
 }
+
+button {
+  padding: 8px 14px;
+  font: inherit;
+  color: #1f3a5f;
+  background: white;
+  border: 1px solid #1f3a5f;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e6edf5;
+}
+
+button.active {
+  color: white;
+  background: #1f3a5f;
+}
