@@ -12,6 +12,7 @@
       }
     </p>
     <div class="actions">
+      <a [routerLink]="['/events', event().id]">View details</a>
       <button
         type="button"
         [class.active]="isFavorite()"

@@ -1,0 +1,27 @@
+@if (event(); as event) {
+  <article>
+    <img [src]="event.imageUrl" [alt]="event.title" />
+    <div class="content">
+      <h1>{{ event.title }}</h1>
+      <p>{{ event.description }}</p>
+      <ul>
+        <li><strong>Category:</strong> {{ event.category }}</li>
+        <li><strong>Date:</strong> {{ event.date | date: 'fullDate' }}</li>
+        <li><strong>Place:</strong> {{ event.place }}</li>
+        <li>
+          <strong>Price:</strong>
+          @if (event.price === 0) {
+            Free
+          } @else {
+            {{ event.price | currency: 'EUR' }}
+          }
+        </li>
+      </ul>
+    </div>
+  </article>
+} @else {
+  <h1>Event not found</h1>
+  <p>There is no event with the id "{{ id() }}".</p>
+}
+
+<a routerLink="/events">Back to events</a>
